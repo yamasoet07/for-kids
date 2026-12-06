@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff9a9e" />
+  <title>家庭學習大冒險 | Family Learning Adventure</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 頂部導覽列 -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button id="btn-home" class="btn-pill btn-home hidden" type="button" aria-label="回到首頁">
+          <span class="icon">🏠</span>
+          <span class="label">回大廳</span>
+        </button>
+        <div id="brand-title" class="brand-title">
+          <span class="brand-sparkle">✨</span>
+          <span>家庭學習大冒險</span>
+        </div>
+      </div>
+
+      <div class="top-bar-center">
+        <div class="mode-switcher" role="group" aria-label="學習模式切換">
+          <button class="mode-btn active" data-mode="zhuyin" type="button">ㄅ 注音符號</button>
+          <button class="mode-btn" data-mode="english" type="button">ABC 英文單字</button>
+          <button class="mode-btn hidden" id="btn-mode-mixed" data-mode="mixed" type="button">🌟 雙語混合</button>
+        </div>
+      </div>
+
+      <div class="top-bar-right">
+        <button id="btn-sound-toggle" class="btn-pill btn-icon-only" type="button" title="音效與語音開關" aria-label="音效開關">
+          🔊
+        </button>
+        <button id="btn-rewards" class="btn-pill btn-rewards" type="button">
+          <span>🏆</span>
+          <span>獎勵寶庫</span>
+          <span id="total-stars-badge" class="star-count">⭐ 0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主畫面容器 -->
+    <main id="main-stage" class="main-stage">
+      <!-- 首頁大廳 -->
+      <section id="view-lobby" class="view view-lobby active">
+        <div class="lobby-hero">
+          <div class="hero-badge">👨‍👩‍👧‍👦 全家共玩・雙語啟蒙</div>
+          <h1 class="hero-title">今天要去哪裡冒險呢？</h1>
+          <p class="hero-subtitle">點擊喜歡的主題出發吧！答對題目收集星星，解鎖公主皇冠、工程車升級與全壘打獎盃！</p>
+        </div>
+
+        <div class="theme-grid">
+          <!-- 主題一：公主魔法舞會 -->
+          <article class="theme-card theme-princess" data-theme="princess">
+            <div class="card-ribbon">7歲姊姊｜進階拼字</div>
+            <div class="card-illustration" id="lobby-art-princess"></div>
+            <div class="card-body">
+              <h2>🏰 公主魔法舞會</h2>
+              <p>依序點擊魔法寶石，拼出正確的注音或英文單字，幫公主打造夢幻皇冠與禮服！</p>
+              <div class="card-meta">
+                <span class="meta-stars" id="lobby-stars-princess">⭐ 0 顆星</span>
+                <span class="meta-tag">魔法寶石拼音</span>
+              </div>
+              <button class="btn-play btn-play-princess" data-start-theme="princess" type="button">
+                ✨ 進入城堡舞會
+              </button>
+            </div>
+          </article>
+
+          <!-- 主題二：小小工程車救援隊 -->
+          <article class="theme-card theme-truck" data-theme="truck">
+            <div class="card-ribbon">5歲弟弟｜啟蒙聽音</div>
+            <div class="card-illustration" id="lobby-art-truck"></div>
+            <div class="card-body">
+              <h2>🚜 小小工程車救援隊</h2>
+              <p>聽無線電呼叫，開著挖土機搬巨石、派消防雲梯車救小動物！無壓力超好玩！</p>
+              <div class="card-meta">
+                <span class="meta-stars" id="lobby-stars-truck">⭐ 0 顆星</span>
+                <span class="meta-tag">無線電聽音出動</span>
+              </div>
+              <button class="btn-play btn-play-truck" data-start-theme="truck" type="button">
+                🚨 啟動救援任務
+              </button>
+            </div>
+          </article>
+
+          <!-- 主題三：媽媽的全壘打大賽 -->
+          <article class="theme-card theme-baseball" data-theme="baseball">
+            <div class="card-ribbon">媽媽＆親子｜反應挑戰</div>
+            <div class="card-illustration" id="lobby-art-baseball"></div>
+            <div class="card-body">
+              <h2>⚾ 媽媽的全壘打大賽</h2>
+              <p>看準小熊投手投出的題目球，選出正確球棒揮擊！越快答對越有機會擊出全壘打！</p>
+              <div class="card-meta">
+                <span class="meta-stars" id="lobby-stars-baseball">⭐ 0 顆星</span>
+                <span class="meta-tag">看球揮棒四選一</span>
+              </div>
+              <button class="btn-play btn-play-baseball" data-start-theme="baseball" type="button">
+                🏟️ 上場打擊去
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <footer class="lobby-footer">
+          <div class="tts-status-pill" id="tts-status-pill">
+            🔈 點擊畫面任一按鈕即可開啟語音朗讀與歡樂音效
+          </div>
+          <button id="btn-reset-save" class="btn-text-subtle" type="button">重置遊戲進度</button>
+        </footer>
+      </section>
+
+      <!-- 關卡遊戲容器（由各遊戲模組動態渲染） -->
+      <section id="view-game" class="view view-game hidden" aria-live="polite"></section>
+    </main>
+
+    <!-- 獎勵收藏簿彈窗 -->
+    <div id="rewards-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rewards-modal-title">
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <div class="modal-content rewards-modal-content">
+        <div class="modal-header">
+          <h2 id="rewards-modal-title">🏆 家庭學習獎勵寶庫</h2>
+          <button id="btn-close-rewards" class="btn-close" type="button" aria-label="關閉">✕</button>
+        </div>
+        <div id="rewards-body" class="rewards-body"></div>
+      </div>
+    </div>
+
+    <!-- 粒子特效畫布 -->
+    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
