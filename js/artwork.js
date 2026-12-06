@@ -153,6 +153,26 @@ export function getBearPitcherSVG() {
   `;
 }
 
+export function getBoulderSVG() {
+  return `
+    <svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg" aria-label="目標大石頭" style="width:110px; height:86px;">
+      <!-- 地面陰影 -->
+      <ellipse cx="70" cy="98" rx="52" ry="9" fill="#8c6239" opacity="0.35"/>
+      <!-- 主巨石 -->
+      <path d="M20 92 Q14 58 34 36 Q56 14 88 22 Q118 30 122 66 Q126 92 104 94 Z" fill="#94a3b8" stroke="#475569" stroke-width="4" stroke-linejoin="round"/>
+      <!-- 石頭亮面與裂紋細節 -->
+      <path d="M36 42 Q56 24 84 28 Q94 34 78 46 Q56 44 40 56 Z" fill="#cbd5e1" opacity="0.75"/>
+      <path d="M58 58 L70 68 L64 80" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M88 50 L98 62" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+      <!-- 旁邊小石子 -->
+      <ellipse cx="26" cy="92" rx="12" ry="8" fill="#64748b" stroke="#475569" stroke-width="2.5"/>
+      <ellipse cx="114" cy="93" rx="10" ry="7" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+      <!-- 閃亮星星點綴 -->
+      <polygon points="108,16 111,22 117,23 112,27 113,33 108,30 103,33 104,27 99,23 105,22" fill="#ffd166" stroke="#f59e0b" stroke-width="1"/>
+    </svg>
+  `;
+}
+
 /**
  * 輕量粒子特效畫布控制器
  */

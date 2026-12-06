@@ -1,6 +1,6 @@
 import { QUESTION_BANK, shuffleArray } from '../questionBank.js';
 import { soundEngine } from '../soundEngine.js';
-import { getExcavatorSVG, getFireTruckSVG, particleFX } from '../artwork.js';
+import { getExcavatorSVG, getFireTruckSVG, getBoulderSVG, particleFX } from '../artwork.js';
 
 export function mountTruckGame({ container, mode, saveData, onAddStars, onOpenRewards }) {
   const activeMode = mode === 'english' ? 'english' : 'zhuyin';
@@ -76,7 +76,7 @@ export function mountTruckGame({ container, mode, saveData, onAddStars, onOpenRe
             ${vehicleSVG}
           </div>
           <div class="truck-target-prop" id="truck-target-prop">
-            <div style="font-size:3.2rem; line-height:1;">${isFire ? '🏢🐱' : '🪨✨'}</div>
+            <div style="line-height:1;">${isFire ? '<span style="font-size:3.2rem;">🏢🐱</span>' : getBoulderSVG()}</div>
             <div style="font-weight:900; font-size:1.1rem; color:#475569; margin-top:4px;">
               ${isFire ? '等待救援中' : '目標巨石區'}
             </div>
