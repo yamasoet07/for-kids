@@ -44,6 +44,28 @@
 
     <!-- 主畫面容器 -->
     <main id="main-stage" class="main-stage">
+      <!-- 玩家登入與切換列 -->
+      <section class="player-bar" aria-label="玩家登入與存檔切換">
+        <div class="player-status">
+          <span class="player-badge">👤 目前玩家：<strong id="current-player-name">訪客</strong></span>
+          <span class="player-saved-time">🕒 最後存檔：<span id="last-saved-at">--</span></span>
+        </div>
+        <div class="player-controls">
+          <input
+            id="player-id-input"
+            class="player-input"
+            type="text"
+            maxlength="24"
+            placeholder="輸入玩家名稱或 ID"
+            aria-label="玩家名稱或 ID"
+          />
+          <button id="btn-player-login" class="btn-pill btn-login" type="button">登入 / 載入</button>
+          <select id="player-history-select" class="player-select" aria-label="切換本機已存玩家">
+            <option value="">切換已存玩家...</option>
+          </select>
+        </div>
+      </section>
+
       <!-- 首頁大廳 -->
       <section id="view-lobby" class="view view-lobby active">
         <div class="lobby-hero">

@@ -39,7 +39,7 @@ export function mountPrincessGame({ container, mode, saveData, onAddStars, onOpe
 
   function render() {
     const q = currentQ();
-    const stars = saveData.stars.princess || 0;
+    const stars = saveData.progress.stars.princess || 0;
 
     container.innerHTML = `
       <div class="game-panel princess-panel">
@@ -53,7 +53,7 @@ export function mountPrincessGame({ container, mode, saveData, onAddStars, onOpe
 
         <div class="princess-stage">
           <div class="princess-avatar-box">
-            <div id="princess-avatar-svg">${getPrincessCharacterSVG(saveData.princessEquipped)}</div>
+            <div id="princess-avatar-svg">${getPrincessCharacterSVG(saveData.vault.princessEquipped)}</div>
             <button id="btn-princess-wardrobe" class="btn-wardrobe" type="button">👗 公主換裝＆貼紙簿</button>
           </div>
 

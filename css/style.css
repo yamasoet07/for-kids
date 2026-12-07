@@ -181,6 +181,81 @@ button:disabled {
   padding: 20px 18px 36px;
 }
 
+/* 玩家登入與切換列 */
+.player-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #eadcf8;
+  border-radius: var(--radius-lg);
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 16px rgba(45, 42, 62, 0.05);
+}
+
+.player-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.player-badge {
+  background: #f4eeff;
+  color: #4b3b6b;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.player-saved-time {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.player-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-input,
+.player-select {
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 2px solid #e2d5f5;
+  background: #ffffff;
+  color: var(--text-dark);
+  outline: none;
+  min-height: 40px;
+}
+
+.player-input {
+  width: 165px;
+}
+
+.player-input:focus,
+.player-select:focus {
+  border-color: #9c6ade;
+}
+
+.btn-login {
+  padding: 8px 14px;
+  font-size: 0.92rem;
+  background: linear-gradient(135deg, #7b61ff, #ff6fa5);
+  color: #ffffff;
+  border-color: transparent;
+}
+
 /* 大廳首頁 */
 .lobby-hero {
   text-align: center;
@@ -1030,6 +1105,37 @@ button:disabled {
 .unlock-item.equipped {
   border-color: #ec4899;
   box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+}
+
+.acc-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  margin-bottom: 6px;
+}
+
+.acc-svg {
+  width: 46px;
+  height: 42px;
+}
+
+.castle-sticker-box {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.castle-sticker-svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+}
+
+.castle-sticker-caption {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #9d174d;
+  margin-top: 4px;
 }
 
 .fx-canvas {

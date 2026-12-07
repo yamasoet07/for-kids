@@ -39,12 +39,13 @@ export function mountTruckGame({ container, mode, saveData, onAddStars, onOpenRe
 
   function render() {
     const q = currentQ();
-    const stars = saveData.stars.truck || 0;
+    const stars = saveData.progress.stars.truck || 0;
+    const vaultStars = saveData.vault.vaultStars.truck || 0;
     const isFire = q.vehicle === 'firetruck';
     const upgrades = {
-      goldenBucket: stars >= 3,
-      rainbowLadder: stars >= 6,
-      turboWheel: stars >= 9
+      goldenBucket: vaultStars >= 3,
+      rainbowLadder: vaultStars >= 6,
+      turboWheel: vaultStars >= 9
     };
 
     const vehicleSVG = isFire

@@ -71,7 +71,7 @@ export function mountBaseballGame({ container, mode, saveData, onAddStars, onOpe
 
   function render() {
     const q = currentQ();
-    const stars = saveData.stars.baseball || 0;
+    const stars = saveData.progress.stars.baseball || 0;
 
     container.innerHTML = `
       <div class="game-panel baseball-panel">
