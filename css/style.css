@@ -1138,6 +1138,134 @@ button:disabled {
   margin-top: 4px;
 }
 
+/* 皮克斯風格圖片樣式 */
+.pixar-lobby-castle {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(147, 51, 234, 0.16);
+}
+
+.pixar-lobby-castle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pixar-princess-stage {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 6px;
+  border: 2px solid #fbcfe8;
+  box-shadow: 0 8px 20px rgba(219, 39, 119, 0.12);
+}
+
+.pixar-princess-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+}
+
+.pixar-equipped-badges {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+}
+
+.pixar-mini-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #f472b6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.pixar-mini-badge img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.pixar-acc-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.pixar-filter-diamond {
+  filter: hue-rotate(195deg) saturate(1.15) brightness(1.06);
+}
+
+.pixar-filter-lavender {
+  filter: hue-rotate(-55deg) saturate(1.15);
+}
+
+.pixar-filter-sky {
+  filter: hue-rotate(215deg) saturate(1.2);
+}
+
+.pixar-castle-book {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid #f9a8d4;
+  box-shadow: 0 10px 24px rgba(157, 23, 77, 0.14);
+}
+
+.pixar-castle-bg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pixar-castle-sticker {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2.5px solid #fbbf24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pixar-castle-sticker img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.pixar-castle-sticker.locked {
+  opacity: 0.35;
+  filter: grayscale(0.9);
+  border-style: dashed;
+}
+
+.pixar-castle-sticker.unlocked:hover {
+  transform: scale(1.12);
+}
+
 .fx-canvas {
   position: fixed;
   inset: 0;
