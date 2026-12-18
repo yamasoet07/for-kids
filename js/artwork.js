@@ -12,7 +12,11 @@ export function getLobbyPrincessSVG() {
 }
 
 export function getLobbyTruckSVG() {
-  return getExcavatorSVG(false);
+  return `
+    <div class="realistic-lobby-truck">
+      <img src="./assets/trucks/excavator-realistic.jpg" alt="重型寫實挖土機" />
+    </div>
+  `;
 }
 
 export function getLobbyBaseballSVG() {
@@ -106,24 +110,19 @@ export function getItemIllustrationSVG(type) {
 }
 
 export function getExcavatorSVG(goldenBucket = false, turboWheel = false) {
-  const bucketColor = goldenBucket ? '#fde047' : '#fb8500';
-  const wheelColor = turboWheel ? '#38bdf8' : '#334155';
+  const badges = [];
+  if (goldenBucket) badges.push('<span class="truck-upgrade-pill gold">✨ 黃金挖斗</span>');
+  if (turboWheel) badges.push('<span class="truck-upgrade-pill turbo">⚡ 渦輪動力</span>');
+
   return `
-    <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg" aria-label="挖土機">
-      <!-- 機械手臂 -->
-      <path d="M125 78 L162 34 L192 66" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- 挖斗 -->
-      <path d="M180 66 L206 72 L198 96 Q182 94 176 80 Z" fill="${bucketColor}" stroke="#b45309" stroke-width="3"/>
-      <!-- 車身 -->
-      <rect x="44" y="64" width="88" height="44" rx="10" fill="#ffb703" stroke="#d97706" stroke-width="3"/>
-      <rect x="64" y="34" width="52" height="34" rx="8" fill="#ffd166" stroke="#d97706" stroke-width="3"/>
-      <rect x="74" y="42" width="32" height="20" rx="4" fill="#bae6fd"/>
-      <!-- 履帶 -->
-      <rect x="36" y="106" width="106" height="26" rx="13" fill="${wheelColor}"/>
-      <circle cx="52" cy="119" r="8" fill="#cbd5e1"/>
-      <circle cx="89" cy="119" r="8" fill="#cbd5e1"/>
-      <circle cx="126" cy="119" r="8" fill="#cbd5e1"/>
-    </svg>
+    <div class="realistic-excavator-wrap" aria-label="寫實重型挖土機">
+      <img
+        class="realistic-excavator-img"
+        src="./assets/trucks/excavator-realistic.jpg"
+        alt="寫實重型挖土機"
+      />
+      ${badges.length > 0 ? `<div class="truck-upgrade-badges">${badges.join('')}</div>` : ''}
+    </div>
   `;
 }
 
