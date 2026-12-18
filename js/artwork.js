@@ -127,24 +127,19 @@ export function getExcavatorSVG(goldenBucket = false, turboWheel = false) {
 }
 
 export function getFireTruckSVG(rainbowLadder = false, turboWheel = false) {
-  const ladderColor = rainbowLadder ? '#38bdf8' : '#e2e8f0';
-  const wheelColor = turboWheel ? '#fbbf24' : '#1e293b';
+  const badges = [];
+  if (rainbowLadder) badges.push('<span class="truck-upgrade-pill rainbow">🌈 彩虹雲梯</span>');
+  if (turboWheel) badges.push('<span class="truck-upgrade-pill turbo">⚡ 渦輪動力</span>');
+
   return `
-    <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg" aria-label="消防雲梯車">
-      <!-- 雲梯 -->
-      <line x1="42" y1="62" x2="188" y2="28" stroke="${ladderColor}" stroke-width="10" stroke-linecap="round"/>
-      <line x1="42" y1="70" x2="188" y2="36" stroke="#94a3b8" stroke-width="3"/>
-      <!-- 車身 -->
-      <rect x="26" y="66" width="144" height="48" rx="10" fill="#e63946" stroke="#9b1c1c" stroke-width="3"/>
-      <rect x="122" y="48" width="46" height="32" rx="6" fill="#bae6fd"/>
-      <!-- 警示燈 -->
-      <rect x="130" y="34" width="18" height="12" rx="5" fill="#38bdf8"/>
-      <!-- 輪子 -->
-      <circle cx="62" cy="118" r="16" fill="${wheelColor}"/>
-      <circle cx="62" cy="118" r="7" fill="#e2e8f0"/>
-      <circle cx="140" cy="118" r="16" fill="${wheelColor}"/>
-      <circle cx="140" cy="118" r="7" fill="#e2e8f0"/>
-    </svg>
+    <div class="realistic-excavator-wrap realistic-firetruck-wrap" aria-label="寫實重型消防雲梯車">
+      <img
+        class="realistic-excavator-img"
+        src="./assets/trucks/firetruck-realistic.jpg"
+        alt="寫實重型消防雲梯車"
+      />
+      ${badges.length > 0 ? `<div class="truck-upgrade-badges">${badges.join('')}</div>` : ''}
+    </div>
   `;
 }
 
